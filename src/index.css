@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oat: #F9F6F0;
+  --color-linen: #EFECE4;
+  --color-border-warm: #DCD6C8;
+  --color-sage: #4A6B5D;
+  --color-sage-deep: #3B574B;
+  --color-terracotta: #D97757;
+  --color-marigold: #E8C574;
+  --color-espresso: #262422;
+  --color-espresso-muted: #5C5852;
+
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F9F6F0;
+    color: #262422;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle tactile paper grain overlay */
+.paper-grain {
+  background-color: #F9F6F0;
+  background-image:
+    radial-gradient(rgba(38, 36, 34, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(74, 107, 93, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Soft Sage stationery canvas */
+.paper-sage {
+  background-color: #EBF1EC;
+  background-image:
+    radial-gradient(rgba(74, 107, 93, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Dotted Bullet Journal canvas */
+.paper-dotted {
+  background-color: #FCF9F2;
+  background-image: radial-gradient(rgba(92, 88, 82, 0.28) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  background-position: 10px 10px;
+}
+
+/* Corkboard / tactile desk canvas for Shared Group Folders */
+.corkboard-canvas {
+  background-color: #EFECE4;
+  background-image:
+    radial-gradient(rgba(92, 88, 82, 0.14) 1px, transparent 0),
+    radial-gradient(rgba(217, 119, 87, 0.08) 1px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Lined notebook paper style for Private Memoir */
+.paper-lined {
+  background-color: #FCF9F2;
+  background-image:
+    linear-gradient(to right, transparent 44px, rgba(217, 119, 87, 0.28) 44px, rgba(217, 119, 87, 0.28) 45px, transparent 45px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(166, 178, 190, 0.34) 31px,
+      rgba(166, 178, 190, 0.34) 32px
+    );
+  background-position: 0 18px;
+}
+
+/* Starry dusk paper style */
+.paper-starry {
+  background-color: #262E3D;
+  background-image:
+    radial-gradient(rgba(232, 197, 116, 0.45) 1px, transparent 0),
+    radial-gradient(rgba(249, 246, 240, 0.3) 1px, transparent 0);
+  background-size: 56px 56px, 34px 34px;
+  background-position: 8px 12px, 24px 28px;
+}
+
+/* Translucent washi tape strip */
+.washi-tape {
+  position: relative;
+  box-shadow: 0 1px 2px rgba(38, 36, 34, 0.08);
+  backdrop-filter: blur(1px);
+  mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* Tactile Polaroid & sticky note shadows */
+.polaroid-shadow {
+  box-shadow:
+    0 4px 10px -2px rgba(38, 36, 34, 0.08),
+    0 12px 24px -6px rgba(38, 36, 34, 0.06);
+}
+
+.sticky-shadow {
+  box-shadow:
+    0 4px 8px -2px rgba(38, 36, 34, 0.09),
+    2px 6px 14px -4px rgba(38, 36, 34, 0.07);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+/* Print styles for 1-Click PDF Yearbook Export */
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
